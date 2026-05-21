@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UX Design Framework — AI + POM</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0c0c10;
+  --surface: #14141a;
+  --surface2: #1c1c26;
+  --border: #2a2a38;
+  --accent1: #7c6aff;
+  --accent2: #ff6a6a;
+  --accent3: #6affb8;
+  --accent4: #ffb86a;
+  --accent5: #ff6adb;
+  --accent6: #6ab8ff;
+  --text: #e8e8f0;
+  --muted: #7a7a9a;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 48px 40px;
+  line-height: 1.65;
+}
+
+/* HEADER */
+.header {
+  text-align: center;
+  margin-bottom: 64px;
+  position: relative;
+}
+.header::after {
+  content: '';
+  display: block;
+  width: 80px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent1), var(--accent3));
+  margin: 32px auto 0;
+}
+.eyebrow {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent1);
+  margin-bottom: 16px;
+}
+h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  background: linear-gradient(135deg, #fff 0%, #9090b8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 16px;
+}
+.subtitle {
+  color: var(--muted);
+  font-size: 16px;
+  font-weight: 300;
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+/* TABS */
+.tab-nav {
+  display: flex;
+  gap: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 5px;
+  max-width: 700px;
+  margin: 0 auto 48px;
+}
+.tab-btn {
+  flex: 1;
+  padding: 11px 12px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+.tab-btn:hover { color: var(--text); }
+.tab-btn.active {
+  background: var(--surface2);
+  color: var(--text);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+.tab-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* PANELS */
+.panel { display: none; animation: fadeIn 0.25s ease; }
+.panel.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.section-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+
+/* ═══ PANEL 1: CRITERIA ═══ */
+.criteria-intro {
+  background: linear-gradient(135deg, rgba(124,106,255,0.08), rgba(106,255,184,0.05));
+  border: 1px solid rgba(124,106,255,0.2);
+  border-radius: 14px;
+  padding: 24px;
+  margin-bottom: 32px;
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+.criteria-intro strong { color: var(--text); }
+
+.criteria-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 16px;
+  margin-bottom: 40px;
+}
+.ccard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.25s, transform 0.25s;
+}
+.ccard:hover {
+  border-color: var(--cc);
+  transform: translateY(-3px);
+}
+.ccard::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--cc);
+}
+.ccard-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--cc);
+  margin-bottom: 10px;
+}
+.ccard-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.ccard-q {
+  font-size: 13px;
+  color: var(--muted);
+  font-style: italic;
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.ccard-checks { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+.ccard-checks li {
+  font-size: 13px;
+  color: var(--text);
+  padding-left: 18px;
+  position: relative;
+  opacity: 0.85;
+}
+.ccard-checks li::before {
+  content: '→';
+  position: absolute; left: 0;
+  color: var(--cc);
+  font-size: 11px;
+  top: 1px;
+}
+
+.verdict-section { margin-top: 8px; }
+.verdict-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+.verdict-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.verdict-card {
+  flex: 1;
+  min-width: 200px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+}
+.v-score {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.v-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 16px;
+  border-radius: 24px;
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.v-go   { background: rgba(106,255,184,0.1); color: var(--accent3); border: 1px solid rgba(106,255,184,0.25); }
+.v-ref  { background: rgba(255,184,106,0.1); color: var(--accent4); border: 1px solid rgba(255,184,106,0.25); }
+.v-stop { background: rgba(255,106,106,0.1); color: var(--accent2); border: 1px solid rgba(255,106,106,0.25); }
+.v-desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+/* ═══ PANEL 2: TAAKAANPAK ═══ */
+.phase-context {
+  background: linear-gradient(135deg, rgba(255,106,106,0.06), rgba(124,106,255,0.06));
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px 24px;
+  margin-bottom: 36px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.phase-context strong { color: var(--text); }
+
+.timeline { display: flex; flex-direction: column; gap: 0; }
+
+.phase-row {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  position: relative;
+}
+
+.phase-left {
+  padding: 0 28px 0 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding-top: 2px;
+  padding-bottom: 40px;
+}
+.phase-left::after {
+  content: '';
+  position: absolute;
+  right: -1px; top: 22px; bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, var(--pc) 0%, var(--border) 100%);
+  opacity: 0.3;
+}
+.phase-row:last-child .phase-left::after { display: none; }
+
+.phase-dot {
+  position: absolute;
+  right: -6px; top: 6px;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--pc);
+  box-shadow: 0 0 0 4px var(--bg), 0 0 0 6px var(--pc);
+}
+.phase-tag {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--pc);
+  text-align: right;
+  margin-bottom: 4px;
+}
+.phase-time {
+  font-size: 11px;
+  color: var(--muted);
+  text-align: right;
+}
+
+.phase-right { padding: 0 0 40px 32px; }
+
+.phase-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.phase-desc {
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 300;
+  margin-bottom: 18px;
+  max-width: 540px;
+}
+.phase-actions { display: flex; flex-direction: column; gap: 8px; }
+
+.action-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 16px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  transition: border-color 0.2s;
+}
+.action-item:hover { border-color: var(--pc); }
+.a-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+.a-body {}
+.a-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 3px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.a-desc { font-size: 12px; color: var(--muted); }
+
+.ai-badge {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: rgba(124,106,255,0.12);
+  color: var(--accent1);
+  border: 1px solid rgba(124,106,255,0.2);
+  border-radius: 4px;
+  padding: 2px 7px;
+}
+
+/* ═══ PANEL 3: MINIMALE INFO ═══ */
+.info-intro {
+  background: linear-gradient(135deg, rgba(106,255,184,0.06), rgba(106,184,255,0.05));
+  border: 1px solid rgba(106,255,184,0.15);
+  border-radius: 14px;
+  padding: 20px 24px;
+  margin-bottom: 32px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.info-intro strong { color: var(--text); }
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 16px;
+}
+.icard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  transition: border-color 0.2s;
+}
+.icard:hover { border-color: var(--ic); }
+
+.icard-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.icard-icon {
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  background: var(--ic-bg);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.icard-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+}
+.icard-sub {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.ifields { display: flex; flex-direction: column; gap: 9px; }
+.ifield {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text);
+}
+.req {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 6px;
+  border-radius: 4px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.req-m { background: rgba(255,106,106,0.12); color: var(--accent2); }
+.req-s { background: rgba(255,184,106,0.12); color: var(--accent4); }
+.req-n { background: rgba(122,122,154,0.12); color: var(--muted); }
+.req-t { background: rgba(124,106,255,0.12); color: var(--accent1); }
+
+@media (max-width: 640px) {
+  body { padding: 28px 18px; }
+  .tab-nav { flex-wrap: wrap; }
+  .phase-row { grid-template-columns: 100px 1fr; }
+  .phase-left { padding-right: 16px; }
+  .phase-right { padding-left: 20px; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="eyebrow">UX Werkwijze · AI-tijdperk · POM</div>
+  <h1>Design Framework<br>voor de Nieuwe Werkelijkheid</h1>
+  <p class="subtitle">Beoordelingscriteria + taakaanpak voor UX teams die sneller en slimmer werken met AI</p>
+</div>
+
+<div class="tab-nav">
+  <button class="tab-btn active" onclick="show('criteria', this)">
+    <span class="tab-dot" style="background:#ff6a6a"></span> 6 Beoordelingscriteria
+  </button>
+  <button class="tab-btn" onclick="show('aanpak', this)">
+    <span class="tab-dot" style="background:#7c6aff"></span> Taakaanpak
+  </button>
+  <button class="tab-btn" onclick="show('info', this)">
+    <span class="tab-dot" style="background:#6affb8"></span> Minimale Info
+  </button>
+</div>
+
+<!-- ════ PANEL 1 ════ -->
+<div class="panel active" id="panel-criteria">
+
+  <div class="criteria-intro">
+    <strong>Critical Thinking als bewakingslaag, niet als voorfase.</strong> In een AI+POM werkwijze is onderzoek vooraf kleiner geworden, maar de kwaliteit van je startpunt is juist bepalender. Toets elke taak op deze 6 criteria voordat je ook maar één scherm opent — zo voorkom je dat je snel de verkeerde kant op beweegt.
+  </div>
+
+  <div class="section-label">De 6 criteria — stel deze vragen bij iedere nieuwe taak</div>
+
+  <div class="criteria-grid">
+
+    <div class="ccard" style="--cc: #ff6a6a">
+      <div class="ccard-num">01 · PROBLEEM</div>
+      <div class="ccard-title">Is het probleem echt?</div>
+      <div class="ccard-q">"Lossen we iets op dat daadwerkelijk pijn doet voor de gebruiker?"</div>
+      <ul class="ccard-checks">
+        <li>Is er bewijs dat gebruikers hier last van hebben? (data, klachten, support)</li>
+        <li>Is dit een symptoom of de werkelijke oorzaak?</li>
+        <li>Hoe frequent en hoe ernstig is het probleem?</li>
+      </ul>
+    </div>
+
+    <div class="ccard" style="--cc: #ffb86a">
+      <div class="ccard-num">02 · WAARDE</div>
+      <div class="ccard-title">Wat levert het op?</div>
+      <div class="ccard-q">"Is de verwachte impact groter dan de investering om het te bouwen?"</div>
+      <ul class="ccard-checks">
+        <li>Welke KPI, OKR of metric wordt hierdoor geraakt?</li>
+        <li>Is de waarde voor de gebruiker én de business benoembaar?</li>
+        <li>Kan je succes meten na oplevering?</li>
+      </ul>
+    </div>
+
+    <div class="ccard" style="--cc: #7c6aff">
+      <div class="ccard-num">03 · RICHTING</div>
+      <div class="ccard-title">Is er genoeg richting?</div>
+      <div class="ccard-q">"Kunnen we binnen één iteratiecyclus iets zinvols prototypen?"</div>
+      <ul class="ccard-checks">
+        <li>Is er een ruwe probleemstelling (niet per se een oplossing)?</li>
+        <li>Weten we voor wie we dit bouwen?</li>
+        <li>Is de scope begrensd genoeg om te kunnen starten?</li>
+      </ul>
+    </div>
+
+    <div class="ccard" style="--cc: #6affb8">
+      <div class="ccard-num">04 · URGENTIE</div>
+      <div class="ccard-title">Waarom nu?</div>
+      <div class="ccard-q">"Is de timing gerechtvaardigd of is dit nice-to-have die de roadmap vervuilt?"</div>
+      <ul class="ccard-checks">
+        <li>Wat is de deadline en waarom bestaat die?</li>
+        <li>Wat is het risico als we dit niet doen of uitstellen?</li>
+        <li>Zijn er externe afhankelijkheden die het nu urgent maken?</li>
+      </ul>
+    </div>
+
+    <div class="ccard" style="--cc: #ff6adb">
+      <div class="ccard-num">05 · EIGENAARSCHAP</div>
+      <div class="ccard-title">Wie beslist?</div>
+      <div class="ccard-q">"Is er een duidelijke decision-maker bij conflicterende belangen of onduidelijkheid?"</div>
+      <ul class="ccard-checks">
+        <li>Wie is de PO of eindverantwoordelijke voor deze taak?</li>
+        <li>Wie moet het design goedkeuren voordat het live gaat?</li>
+        <li>Zijn de belangen van alle stakeholders bekend en aligned?</li>
+      </ul>
+    </div>
+
+    <div class="ccard" style="--cc: #6ab8ff">
+      <div class="ccard-num">06 · HAALBAARHEID</div>
+      <div class="ccard-title">Kunnen we dit bouwen?</div>
+      <div class="ccard-q">"Zijn er blockers die we nu al moeten kennen om niet halverwege vast te lopen?"</div>
+      <ul class="ccard-checks">
+        <li>Zijn er technische beperkingen of bestaande schuld?</li>
+        <li>Bestaat dit (deels) al in het design system of codebase?</li>
+        <li>Zijn er juridische, privacy- of compliance-randvoorwaarden?</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="verdict-section">
+    <div class="section-label">Verdict — wat doe je na de beoordeling?</div>
+    <div class="verdict-row">
+      <div class="verdict-card">
+        <div class="v-score">4–6 criteria beantwoord ✓</div>
+        <div class="v-badge v-go">▶ GO — Start direct</div>
+        <div class="v-desc">Genoeg richting om te prototypen. Eerste iteratie binnen 1–2 dagen. Ontbrekende info haal je op tijdens het bouwen.</div>
+      </div>
+      <div class="verdict-card">
+        <div class="v-score">2–3 criteria beantwoord</div>
+        <div class="v-badge v-ref">◆ REFINE — Eerst afstemmen</div>
+        <div class="v-desc">Plan een 30-min kickoff met de PO. Vul de kritieke gaten, dan pas bouwen. Niet weken wachten — dagen.</div>
+      </div>
+      <div class="verdict-card">
+        <div class="v-score">0–1 criteria beantwoord</div>
+        <div class="v-badge v-stop">■ STOP — Terug naar PO</div>
+        <div class="v-desc">Taak is niet rijp voor design. Stuur terug met specifieke vragen. Bouwen nu is verspilling van snelheid.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ════ PANEL 2 ════ -->
+<div class="panel" id="panel-aanpak">
+
+  <div class="phase-context">
+    <strong>Twee snelheden, één proces.</strong> De snelle lus (prototypen, testen, itereren) wordt aangedreven door AI. De trage lus (klopt de richting nog? lossen we het juiste op?) is jouw menselijke kritische laag — geen fase vooraf, maar een permanente bewakingsvraag die je regelmatig naar de voorgrond haalt.
+  </div>
+
+  <div class="section-label">5 stappen — van Jira-taak naar opgeleverd ontwerp</div>
+
+  <div class="timeline">
+
+    <div class="phase-row" style="--pc: #ff6a6a">
+      <div class="phase-left">
+        <div class="phase-dot"></div>
+        <div class="phase-tag">Stap 01</div>
+        <div class="phase-time">~30 min</div>
+      </div>
+      <div class="phase-right">
+        <div class="phase-title">Taak ontvangen & beoordelen</div>
+        <div class="phase-desc">Dit is het Critical Thinking moment. Voordat je Figma, AI of een editor opent — toets de taak op de 6 criteria en bepaal GO / REFINE / STOP.</div>
+        <div class="phase-actions">
+          <div class="action-item">
+            <div class="a-icon">🎯</div>
+            <div class="a-body">
+              <div class="a-title">Toets op de 6 beoordelingscriteria</div>
+              <div class="a-desc">Gebruik het criteriaframework. Noteer welke je kunt beantwoorden en welke ontbreken.</div>
+            </div>
+          </div>
+          <div class="action-item">
+            <div class="a-icon">✍️</div>
+            <div class="a-body">
+              <div class="a-title">Schrijf een ruwe probleemstelling (2 zinnen max)</div>
+              <div class="a-desc">"Gebruikers kunnen X niet doen omdat Y, waardoor Z." Nog geen oplossing, geen wireframe.</div>
+            </div>
+          </div>
+          <div class="action-item">
+            <div class="a-icon">📋</div>
+            <div class="a-body">
+              <div class="a-title">Bepaal verdict: GO, REFINE of STOP</div>
+              <div class="a-desc">Documenteer je beslissing in de Jira-taak zodat het voor iedereen transparant is.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-row" style="--pc: #ffb86a">
+      <div class="phase-left">
+        <div class="phase-dot"></div>
+        <div class="phase-tag">Stap 02</div>
+        <div class="phase-time">~1–2 uur</div>
+      </div>
+      <div class="phase-right">
+        <div class="phase-title">Context verzamelen (snel)</div>
+        <div class="phase-desc">Geen weken van onderzoek — genoeg om gefundeerd te starten. AI compresseert dit drastisch. Het gaat om kalibreren, niet valideren.</div>
+        <div class="phase-actions">
+          <div class="action-item">
+            <div class="a-icon">🤖</div>
+            <div class="a-body">
+              <div class="a-title">AI-analyse van bestaande data <span class="ai-badge">AI</span></div>
+              <div class="a-desc">Laat AI analytics, support tickets, NPS-scores of eerdere onderzoeken samenvatten op relevante patronen voor jouw probleem.</div>
+            </div>
+          </div>
+          <div class="action-item">
+            <div class="a-icon">💬</div>
+            <div class="a-body">
+              <div class="a-title">2–3 korte gebruikersgesprekken of 1 hallway test</div>
+              <div class="a-desc">Niet om te valideren — om te kalibreren. Begrijp je het probleem goed? 15 min per persoon is genoeg in deze fase.</div>
+            </div>
+          </div>
+          <div class="action-item">
+            <div class="a-icon">🔍</div>
+            <div class="a-body">
+              <div class="a-title">Competitive scan <span class="ai-badge">AI</span></div>
+              <div class="a-desc">AI zoekt uit hoe anderen dit probleem oplossen. 20 minuten inzicht in plaats van 2 uur desk research.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-row" style="--pc: #7c6aff">
+      <div class="phase-left">
+        <div class="phase-dot"></div>
+        <div class="phase-tag">Stap 03</div>
+        <div class="phase-time">~2–4 uur</div>
+      </div>
+      <div class="phase-right">
+        <div class="phase-title">Rapid Prototypen</div>
+        <div class="phase-desc">Geen uitgebreide ideation-sessies met post-its. Maak direct iets tastbaars. AI genereert richtingen in minuten — jij beoordeelt, kiest en stuurt.</div>
+        <div class="phase-actions">
+          <div class="action-item">
+            <div class="a-icon">⚡</div>
+            <div class="a-body">
+              <div class="a-title">2–3 richtingen genereren <span class="ai-badge">AI</span></div>
+              <div class="a-desc">Gebruik AI (v0, Figma AI, Cursor, Claude) voor snelle lo-fi varianten. Jij formuleert de richting, AI voert uit.</div>
+            </div>
+          </div>
+          <div class="action-item">
+            <div class="a-icon">🎨</div>
+            <div class="a-body">
+              <div class="a-title">Beste richting uitwerken in design system</div>
+              <div class="a-desc">Verwerk in Figma met echte componenten. Geen pixel-perfection, wel begrijpelijk voor stakeholders en developers.</div>
+            </div>
+          </div>
+          <div class="action-item">
+            <div class="a-icon">💻</div>
+            <div class="a-body">
+              <div class="a-title">Prototype in echte code (bij complexe interacties) <span class="ai-badge">AI</span></div>
+              <div class="a-desc">Een werkend code-prototype test beter dan een Figma-clickthrough. Sneller te bouwen dan ooit tevoren met AI-assistentie.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-row" style="--pc: #6affb8">
+      <div class="phase-left">
+        <div class="phase-dot"></div>
+        <div class="phase-tag">Stap 04</div>
+        <div class="phase-time">~0,5–1 dag</div>
+      </div>
+      <div class="phase-right">
+        <div class="phase-title">Testen & Feedbacklus</div>
+        <div class="phase-desc">Geen formeel usability-lab nodig. Het prototype is je onderzoeksinstrument. Snel testen, snel leren, snel aanpassen.</div>
+        <div class="phase-actions">
+          <div class="action-item">
+            <div class="a-icon">👥</div>
+            <div class="a-body">
+              <div class="a-title">3–5 gebruikers testen op prototype</div>
+              <div class="a-desc">5 tests onthullen 85% van de problemen. Meer is zelden nodig in deze fase. Focus op gedrag, niet op meningen.</div>
+            </div>
+          </div>
+          <div class="action-item">
+            <div class="a-icon">🔄</div>
+            <div class="a-body">
+              <div class="a-title">Stakeholder review (time-boxed, max 30 min)</div>
+              <div class="a-desc">Niet voor goedkeuring van pixels — voor alignment op richting en het vroegtijdig signaleren van blockers.</div>
+            </div>
+          </div>
+          <div class="action-item">
+            <div class="a-icon">🤖</div>
+            <div class="a-body">
+              <div class="a-title">AI-analyse van testresultaten <span class="ai-badge">AI</span></div>
+              <div class="a-desc">Laat AI testnotities en patronen samenvatten. Jij interpreteert wat het betekent en prioriteert wat te doen.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-row" style="--pc: #ff6adb">
+      <div class="phase-left">
+        <div class="phase-dot"></div>
+        <div class="phase-tag">Stap 05</div>
+        <div class="phase-time">~2–4 uur</div>
+      </div>
+      <div class="phase-right">
+        <div class="phase-title">Itereren of Opleveren</div>
+        <div class="phase-desc">Beslissingsmoment: is dit goed genoeg om te bouwen, of is er één gerichte iteratie nodig? Perfectie is de vijand van snelheid.</div>
+        <div class="phase-actions">
+          <div class="action-item">
+            <div class="a-icon">✅</div>
+            <div class="a-body">
+              <div class="a-title">Opleveren als succes ≥ 80%</div>
+              <div class="a-desc">Ship het, meet het in productie, verbeter op basis van echte gebruiksdata. Dat is sneller dan wachten op perfectie.</div>
+            </div>
+          </div>
+          <div class="action-item">
+            <div class="a-icon">🔁</div>
+            <div class="a-body">
+              <div class="a-title">Maximaal één iteratieronde bij kritiek inzicht</div>
+              <div class="a-desc">Niet opnieuw beginnen. Pas het specifieke pijnpunt aan en hertest gericht op dat onderdeel.</div>
+            </div>
+          </div>
+          <div class="action-item">
+            <div class="a-icon">📊</div>
+            <div class="a-body">
+              <div class="a-title">Succescriteria koppelen aan Jira-taak</div>
+              <div class="a-desc">Wat meten we na go-live? Leg dit vast zodat de feedbacklus sluit en je bij de volgende iteratie data hebt.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ════ PANEL 3 ════ -->
+<div class="panel" id="panel-info">
+
+  <div class="info-intro">
+    <strong>Minder verplicht aan de voorkant, sneller een feedbackmoment.</strong> In een AI+POM aanpak hoef je niet alles te weten voor je begint. Maar een minimale set aan informatie is essentieel — zonder die basis bouw je snel de verkeerde kant op. Gebruik MUST als harde eis, SHOULD als sterk gewenst en NICE als bonus.
+  </div>
+
+  <div class="section-label">Informatie die een Jira-taak moet bevatten voor UX</div>
+
+  <div class="info-grid">
+
+    <div class="icard" style="--ic: #ff6a6a; --ic-bg: rgba(255,106,106,0.1)">
+      <div class="icard-header">
+        <div class="icard-icon">🎯</div>
+        <div>
+          <div class="icard-title">Probleem & Context</div>
+          <div class="icard-sub">Wat & waarom</div>
+        </div>
+      </div>
+      <div class="ifields">
+        <div class="ifield"><span class="req req-m">MUST</span> Probleemomschrijving (niet de oplossing beschrijven)</div>
+        <div class="ifield"><span class="req req-m">MUST</span> Doelgroep of gebruikerstype dat het raakt</div>
+        <div class="ifield"><span class="req req-s">SHOULD</span> Business context of aanleiding voor de taak</div>
+        <div class="ifield"><span class="req req-n">NICE</span> Link naar eerdere iteraties of bestaand onderzoek</div>
+      </div>
+    </div>
+
+    <div class="icard" style="--ic: #ffb86a; --ic-bg: rgba(255,184,106,0.1)">
+      <div class="icard-header">
+        <div class="icard-icon">📏</div>
+        <div>
+          <div class="icard-title">Succes & Scope</div>
+          <div class="icard-sub">Wanneer is het goed genoeg?</div>
+        </div>
+      </div>
+      <div class="ifields">
+        <div class="ifield"><span class="req req-m">MUST</span> Acceptatiecriteria: wat moet het kunnen doen</div>
+        <div class="ifield"><span class="req req-m">MUST</span> Wat expliciet buiten scope valt</div>
+        <div class="ifield"><span class="req req-s">SHOULD</span> Meetbare KPI of metric na oplevering</div>
+        <div class="ifield"><span class="req req-n">NICE</span> Bekende edge cases die zijn uitgesloten</div>
+      </div>
+    </div>
+
+    <div class="icard" style="--ic: #7c6aff; --ic-bg: rgba(124,106,255,0.1)">
+      <div class="icard-header">
+        <div class="icard-icon">👥</div>
+        <div>
+          <div class="icard-title">Eigenaarschap</div>
+          <div class="icard-sub">Wie beslist wat</div>
+        </div>
+      </div>
+      <div class="ifields">
+        <div class="ifield"><span class="req req-m">MUST</span> Product Owner of eindverantwoordelijke</div>
+        <div class="ifield"><span class="req req-m">MUST</span> Wie keurt het design goed voor go-live?</div>
+        <div class="ifield"><span class="req req-s">SHOULD</span> Betrokken developer(s) voor technische haalbaarheid</div>
+        <div class="ifield"><span class="req req-n">NICE</span> Overige stakeholders (alleen ter info, geen veto)</div>
+      </div>
+    </div>
+
+    <div class="icard" style="--ic: #6affb8; --ic-bg: rgba(106,255,184,0.1)">
+      <div class="icard-header">
+        <div class="icard-icon">⏱️</div>
+        <div>
+          <div class="icard-title">Timing & Deliverable</div>
+          <div class="icard-sub">Wat lever je op en wanneer</div>
+        </div>
+      </div>
+      <div class="ifields">
+        <div class="ifield"><span class="req req-m">MUST</span> Verwacht deliverable (prototype / specs / flows / code)</div>
+        <div class="ifield"><span class="req req-s">SHOULD</span> Sprint of deadline waarvoor het klaar moet zijn</div>
+        <div class="ifield"><span class="req req-s">SHOULD</span> Is er een review-moment ingepland?</div>
+        <div class="ifield"><span class="req req-n">NICE</span> Afhankelijkheden met andere Jira-taken</div>
+      </div>
+    </div>
+
+    <div class="icard" style="--ic: #ff6adb; --ic-bg: rgba(255,106,219,0.1)">
+      <div class="icard-header">
+        <div class="icard-icon">🧱</div>
+        <div>
+          <div class="icard-title">Technische Kaders</div>
+          <div class="icard-sub">Bouwen binnen grenzen</div>
+        </div>
+      </div>
+      <div class="ifields">
+        <div class="ifield"><span class="req req-s">SHOULD</span> Bestaat dit (deels) al in het design system?</div>
+        <div class="ifield"><span class="req req-s">SHOULD</span> Bekende technische beperkingen of legacy</div>
+        <div class="ifield"><span class="req req-n">NICE</span> Platform: web / app / beide / specifiek device</div>
+        <div class="ifield"><span class="req req-n">NICE</span> Toegankelijkheidseisen (WCAG niveau)</div>
+      </div>
+    </div>
+
+    <div class="icard" style="--ic: #6ab8ff; --ic-bg: rgba(106,184,255,0.1)">
+      <div class="icard-header">
+        <div class="icard-icon">🤖</div>
+        <div>
+          <div class="icard-title">AI-versnellers</div>
+          <div class="icard-sub">Waar je AI direct inzet</div>
+        </div>
+      </div>
+      <div class="ifields">
+        <div class="ifield"><span class="req req-t">TIP</span> Bestaande data samenvatten (analytics, tickets)</div>
+        <div class="ifield"><span class="req req-t">TIP</span> Eerste probleemstelling en HMW formuleren</div>
+        <div class="ifield"><span class="req req-t">TIP</span> Competitive scan uitvoeren (20 min i.p.v. 2 uur)</div>
+        <div class="ifield"><span class="req req-t">TIP</span> Lo-fi varianten genereren om snel te vergelijken</div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+function show(name, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+
+</body>
+</html>
